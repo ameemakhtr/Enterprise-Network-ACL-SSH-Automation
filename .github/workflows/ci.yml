@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run VLSM, ACL 3000, and VRP hardening audit
+        run: python scripts/network_security_audit.py
+
+      - name: Run SSHv2 backup dry-run
+        run: python scripts/ssh_backup.py --dry-run --out-dir /tmp/ssh_dryrun
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

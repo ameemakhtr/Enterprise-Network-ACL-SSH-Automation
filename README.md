@@ -1,5 +1,8 @@
 # Enterprise Network Security: VLSM, ACL Firewalling & SSHv2 Automation
 
+[![CI](https://github.com/ameemakhtr/Enterprise-Network-ACL-SSH-Automation/actions/workflows/ci.yml/badge.svg)](https://github.com/ameemakhtr/Enterprise-Network-ACL-SSH-Automation/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 Security-hardened enterprise multi-pod network architecture and Python verification suite covering **VLAN segmentation**, **VLSM subnet engineering**, **VRRP high availability**, **least-privilege Data Center ACL filtering**, **SSHv2 AAA management**, and automated device backup tooling.
 
 > **Author:** Ameem Akhtar  
