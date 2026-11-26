@@ -1,0 +1,7 @@
+[
+  { "name": "R5-Gateway", "host": "192.168.100.3" },
+  { "name": "R4-CoreHub", "host": "10.100.3.1" },
+  { "name": "R6-Master-DC", "host": "10.100.50.2" },
+  { "name": "R2-BackupCore", "host": "10.100.1.1" },
+  { "name": "R-Finance", "host": "172.20.40.1" }
+]
