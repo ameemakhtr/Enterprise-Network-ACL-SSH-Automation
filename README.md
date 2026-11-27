@@ -3,7 +3,7 @@
 [![CI](https://github.com/ameemakhtr/Enterprise-Network-ACL-SSH-Automation/actions/workflows/ci.yml/badge.svg)](https://github.com/ameemakhtr/Enterprise-Network-ACL-SSH-Automation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Hardened multi-pod enterprise network architecture derived from a **Huawei eNSP warehouse topology (`CCN`)**, covering **VLAN segmentation**, **VLSM subnetting**, **VRRP high availability**, **least-privilege Data Center ACL filtering (`ACL 3000`)**, **SSHv2 AAA management**, and supporting offline policy verification scripts.
+Hardened multi-pod enterprise network architecture derived from a **Huawei eNSP warehouse topology**, covering **VLAN segmentation**, **VLSM subnetting**, **VRRP high availability**, **least-privilege Data Center ACL filtering (`ACL 3000`)**, **SSHv2 AAA management**, and supporting offline policy verification scripts.
 
 > **Author:** Ameem Akhtar  
 > **Focus:** Network Segmentation, Access-Control Design, VRP Hardening & Config Verification
