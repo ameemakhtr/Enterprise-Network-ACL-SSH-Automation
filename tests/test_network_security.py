@@ -54,20 +54,30 @@ class TestEnterpriseNetworkSecurity(unittest.TestCase):
         findings = nsa.audit_config_hardening(insecure_cfg)
         self.assertEqual(len(findings), 3)
 
-    def test_ssh_backup_requires_env_creds_and_writes_cleanly(self) -> None:
+    def test_ssh_backup_requires_env_user_and_writes_cleanly(self) -> None:
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaises(RuntimeError):
-                ssh_backup.load_credentials(interactive=False)
+                ssh_backup.load_ssh_config(interactive=False)
 
         with patch.dict(
-            os.environ, {"NET_ADMIN_USER": "netops", "NET_ADMIN_PASS": "test-only"}, clear=False
+            os.environ, {"NET_ADMIN_USER": "netops", "NET_SSH_KEY": "/nonexistent/id_ed25519"}, clear=True
         ):
-            user, _ = ssh_backup.load_credentials(interactive=False)
-            with tempfile.TemporaryDirectory() as tmpdir:
+            with self.assertRaises(FileNotFoundError):
+                ssh_backup.load_ssh_config(interactive=False)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dummy_key = Path(tmpdir) / "id_ed25519"
+            dummy_key.write_text("dummy-public-test-marker", encoding="utf-8")
+            with patch.dict(
+                os.environ, {"NET_ADMIN_USER": "netops", "NET_SSH_KEY": str(dummy_key)}, clear=True
+            ):
+                user, key_path = ssh_backup.load_ssh_config(interactive=False)
+                self.assertEqual(key_path, dummy_key)
                 paths = ssh_backup.backup_devices(
                     [{"name": "R-Finance", "host": "172.20.40.1"}],
                     Path(tmpdir),
                     user,
+                    key_path=key_path,
                     fetcher=lambda h, u: f"sysname Mock-{h} user={u}\n",
                 )
                 self.assertEqual(len(paths), 1)
