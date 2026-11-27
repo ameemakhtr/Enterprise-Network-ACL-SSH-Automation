@@ -3,10 +3,10 @@
 [![CI](https://github.com/ameemakhtr/Enterprise-Network-ACL-SSH-Automation/actions/workflows/ci.yml/badge.svg)](https://github.com/ameemakhtr/Enterprise-Network-ACL-SSH-Automation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Security-hardened enterprise multi-pod network architecture and Python verification suite covering **VLAN segmentation**, **VLSM subnet engineering**, **VRRP high availability**, **least-privilege Data Center ACL filtering**, **SSHv2 AAA management**, and automated device backup tooling.
+Hardened multi-pod enterprise network architecture derived from a **Huawei eNSP warehouse topology (`CCN`)**, covering **VLAN segmentation**, **VLSM subnetting**, **VRRP high availability**, **least-privilege Data Center ACL filtering (`ACL 3000`)**, **SSHv2 AAA management**, and supporting offline policy verification scripts.
 
 > **Author:** Ameem Akhtar  
-> **Focus:** Network Security Engineering, Segmentation, ACL Verification & Secure Automation
+> **Focus:** Network Segmentation, Access-Control Design, VRP Hardening & Config Verification
 
 ---
 
@@ -31,12 +31,14 @@ This repository takes an academic Huawei VRP multi-pod enterprise warehouse desi
 
 ## Repository Structure
 
-* [`configs/acl_3000_datacenter.cfg`](./configs/acl_3000_datacenter.cfg) — Hardened Data Center border ACL (`3000`) isolating the Inventory Database (`10.100.50.20`).
-* [`configs/huawei_vrp_hardened.cfg`](./configs/huawei_vrp_hardened.cfg) — VLSM Router-on-a-Stick, SSHv2/AAA VTY hardening, VRRP failover, and RFC 1918 OSPF snippets.
-* [`configs/devices.json`](./configs/devices.json) — Target router inventory for backup automation.
-* [`scripts/network_security_audit.py`](./scripts/network_security_audit.py) — VLSM overlap/capacity checker, Huawei wildcard ACL packet simulator, and VRP config hardening auditor.
-* [`scripts/ssh_backup.py`](./scripts/ssh_backup.py) — Key/agent-based SSHv2 config backup script (`NET_ADMIN_USER`, `NET_SSH_KEY`, `--dry-run` supported).
-* [`tests/test_network_security.py`](./tests/test_network_security.py) — Unit tests verifying VLSM math, legacy vs. hardened ACL behavior, config hardening scanner, and SSH backup failure/success paths.
+* **Core Network Configs:**
+  * [`configs/acl_3000_datacenter.cfg`](./configs/acl_3000_datacenter.cfg) — Hardened Data Center border ACL (`3000`) isolating the Inventory Database (`10.100.50.20`).
+  * [`configs/huawei_vrp_hardened.cfg`](./configs/huawei_vrp_hardened.cfg) — VLSM Router-on-a-Stick, SSHv2/AAA VTY hardening, VRRP failover, and RFC 1918 OSPF snippets.
+  * [`configs/devices.json`](./configs/devices.json) — Target router inventory for backup workflows.
+* **Supporting Verification & Backup Helpers:**
+  * [`scripts/network_security_audit.py`](./scripts/network_security_audit.py) — Offline VLSM overlap checker, wildcard ACL simulator, and config hardening check.
+  * [`scripts/ssh_backup.py`](./scripts/ssh_backup.py) — Key/agent-based SSHv2 config backup helper (`NET_ADMIN_USER`, `NET_SSH_KEY`, `--dry-run` supported).
+  * [`tests/test_network_security.py`](./tests/test_network_security.py) — Automated unit tests verifying VLSM math, ACL behavior, hardening checks, and dry-run backup paths.
 
 ---
 
